@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Resume Builder</h1>
+            <p class="subtitle">Create a professional, ATS-friendly resume</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Input Form -->
+            <section class="form-section">
+                <form id="resumeForm">
+                    <!-- Personal Information -->
+                    <div class="form-group">
+                        <h2>Personal Information</h2>
+                        
+                        <div class="form-field">
+                            <label for="fullName">Full Name</label>
+                            <input type="text" id="fullName" name="fullName" placeholder="John Doe">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="john.doe@email.com">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="linkedin">LinkedIn URL</label>
+                            <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/johndoe">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="github">GitHub URL</label>
+                            <input type="url" id="github" name="github" placeholder="https://github.com/johndoe">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="portfolio">Portfolio Website URL</label>
+                            <input type="url" id="portfolio" name="portfolio" placeholder="https://johndoe.dev">
+                        </div>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="form-group">
+                        <h2>Education</h2>
+                        
+                        <div class="form-field">
+                            <label for="degree">Degree</label>
+                            <input type="text" id="degree" name="degree" placeholder="Bachelor of Science in Computer Science">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="institution">Institution</label>
+                            <input type="text" id="institution" name="institution" placeholder="University Name">
+                        </div>
+
+                        <div class="form-field">
+                            <label for="educationYear">Year</label>
+                            <input type="text" id="educationYear" name="educationYear" placeholder="2020 - 2024">
+                        </div>
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="form-group">
+                        <h2>Skills</h2>
+                        
+                        <div class="form-field">
+                            <label for="skills">Skills (comma-separated)</label>
+                            <textarea id="skills" name="skills" rows="3" placeholder="JavaScript, Python, React, Node.js, Git"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Experience -->
+                    <div class="form-group">
+                        <h2>Experience</h2>
+                        <div id="experienceContainer">
+                            <div class="experience-item">
+                                <div class="form-field">
+                                    <label>Role</label>
+                                    <input type="text" class="exp-role" placeholder="Software Engineer">
+                                </div>
+                                <div class="form-field">
+                                    <label>Company</label>
+                                    <input type="text" class="exp-company" placeholder="Company Name">
+                                </div>
+                                <div class="form-field">
+                                    <label>Duration</label>
+                                    <input type="text" class="exp-duration" placeholder="Jan 2022 - Present">
+                                </div>
+                                <div class="form-field">
+                                    <label>Description</label>
+                                    <textarea class="exp-description" rows="3" placeholder="• Developed features using React and Node.js&#10;• Collaborated with cross-functional teams"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" id="addExperience" class="btn-secondary">+ Add Experience</button>
+                    </div>
+
+                    <!-- Projects -->
+                    <div class="form-group">
+                        <h2>Projects</h2>
+                        <div id="projectsContainer">
+                            <div class="project-item">
+                                <div class="form-field">
+                                    <label>Project Title</label>
+                                    <input type="text" class="project-title" placeholder="Project Name">
+                                </div>
+                                <div class="form-field">
+                                    <label>Description</label>
+                                    <textarea class="project-description" rows="3" placeholder="Brief description of the project, technologies used, and key achievements."></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" id="addProject" class="btn-secondary">+ Add Project</button>
+                    </div>
+
+                    <!-- Achievements / Certifications -->
+                    <div class="form-group">
+                        <h2>Achievements & Certifications</h2>
+                        <div class="form-field">
+                            <label for="achievements">Achievements / Certifications (one per line)</label>
+                            <textarea id="achievements" name="achievements" rows="4" placeholder="AWS Certified Solutions Architect&#10;Winner of University Hackathon 2023"></textarea>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Resume Preview -->
+            <section class="preview-section">
+                <div class="preview-header">
+                    <h2>Preview</h2>
+                    <button id="downloadBtn" class="btn-primary">Download Resume (PDF)</button>
+                </div>
+                
+                <div id="resumePreview" class="resume-preview">
+                    <div id="resumeContent" class="resume-content">
+                        <!-- Resume content will be populated by JavaScript -->
+                        <div class="resume-header">
+                            <div class="resume-name" id="previewName">Your Name</div>
+                            <div class="resume-contact" id="previewContact">
+                                <span class="contact-item" id="previewEmail"></span>
+                                <span class="contact-item" id="previewPhone"></span>
+                                <span class="contact-item" id="previewLinkedIn"></span>
+                                <span class="contact-item" id="previewGitHub"></span>
+                            </div>
+                        </div>
+
+                        <div class="resume-section">
+                            <h3 class="section-title">Education</h3>
+                            <div class="resume-item">
+                                <div class="item-header">
+                                    <span class="item-title" id="previewDegree">Degree</span>
+                                    <span class="item-meta" id="previewInstitution">Institution</span>
+                                </div>
+                                <div class="item-meta-secondary" id="previewEducationYear">Year</div>
+                            </div>
+                        </div>
+
+                        <div class="resume-section">
+                            <h3 class="section-title">Skills</h3>
+                            <div id="previewSkills" class="skills-text">Skills will appear here</div>
+                        </div>
+
+                        <div class="resume-section">
+                            <h3 class="section-title">Experience</h3>
+                            <div id="previewExperience"></div>
+                        </div>
+
+                        <div class="resume-section">
+                            <h3 class="section-title">Projects</h3>
+                            <div id="previewProjects"></div>
+                        </div>
+
+                        <div class="resume-section" id="achievementsSection">
+                            <h3 class="section-title">Achievements & Certifications</h3>
+                            <div id="previewAchievements"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
